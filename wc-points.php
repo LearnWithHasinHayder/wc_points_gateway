@@ -23,10 +23,13 @@ add_action('plugins_loaded', function() {
 	}
 	require_once plugin_dir_path(__FILE__) . 'includes/class-wc-points-admin.php';
 	require_once plugin_dir_path(__FILE__) . 'includes/class-wc-points-user.php';
+	require_once plugin_dir_path(__FILE__) . 'includes/class-wc-points-gamification.php';
 	if (is_admin()) {
 		new WC_Points_Admin();
 	}
 	if (function_exists('WC')) {
 		new WC_Points_User();
 	}
+	// Initialize gamification
+	new WC_Points_Gamification();
 });
