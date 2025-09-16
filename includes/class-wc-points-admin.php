@@ -30,6 +30,24 @@ class WC_Points_Admin {
                 <input type="number" name="points" value="1" min="1" />
                 <button type="submit" name="add_points" class="button button-primary">Add Points</button>
             </form>
+
+            <h2 style="margin-top:40px;">All Users & Current Points</h2>
+            <table class="widefat fixed striped">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Points</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach($users as $user): ?>
+                        <tr>
+                            <td><?php echo esc_html($user->user_login); ?></td>
+                            <td><?php echo intval(WC_Points_Manager::get_points($user->ID)); ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
         </div>
         <?php
     }
