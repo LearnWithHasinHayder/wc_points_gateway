@@ -28,6 +28,14 @@ class WC_Points_Admin {
             echo '<div class="updated"><p>Points added!</p></div>';
         }
         $users = get_users(['fields' => ['ID', 'user_login']]);
+        // Get current point conversion rate from gateway settings
+        $conversion_rate = 1;
+        if (class_exists('WC_Points_Gateway')) {
+            $gateways = WC()->payment_gateways ? WC()->payment_gateways->payment_gateways() : [];
+            if (isset($gateways['wc_points_gateway'])) {
+                $conversion_rate = $gateways['wc_points_gateway']->get_option('conversion_rate', 1);
+            }
+        }
         ?>
         <div class="wrap wc-points-center">
             <div class="wc-points-title">WC Points Admin</div>
@@ -44,6 +52,12 @@ class WC_Points_Admin {
                         <button type="submit" name="add_points" class="button button-primary">Add Points</button>
                     </div>
                 </form>
+                <div style="margin-top:18px; color:#2271b1; font-weight:500; font-size:1.08em;">
+                    <span>Current Point Conversion Rate:</span>
+                    <span style="background:#f6f7f7; border-radius:5px; padding:2px 10px; margin-left:6px; font-family:monospace; color:#1a1a1a;">
+                        1 point = <?php echo esc_html($conversion_rate); ?> <?php echo esc_html(get_woocommerce_currency_symbol()); ?>
+                    </span>
+                </div>
             </div>
             <div class="wc-points-card">
                 <h2>All Users & Current Points</h2>
