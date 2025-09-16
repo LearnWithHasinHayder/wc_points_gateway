@@ -42,41 +42,41 @@ class WC_Points_Admin {
             <div class="wc-points-card">
                 <form method="post">
                     <h2>Add Points to User</h2>
+                    <div class="wc-points-conversion-info">
+                        <strong>Current Point Conversion Rate:</strong> 1 point = <?php echo esc_html($conversion_rate); ?> <?php echo esc_html(get_woocommerce_currency_symbol()); ?>
+                    </div>
                     <div class="wc-points-form-row">
-                        <select name="user_id">
+                        <select name="user_id" required>
+                            <option value="">Select User</option>
                             <?php foreach($users as $user): ?>
                                 <option value="<?php echo $user->ID; ?>"><?php echo $user->user_login; ?></option>
                             <?php endforeach; ?>
                         </select>
-                        <input type="number" name="points" value="1" min="1" />
-                        <button type="submit" name="add_points" class="button button-primary">Add Points</button>
+                        <input type="number" name="points" value="10" min="1" placeholder="Points" required />
+                        <button type="submit" name="add_points">Add Points</button>
                     </div>
                 </form>
-                <div style="margin-top:18px; color:#2271b1; font-weight:500; font-size:1.08em;">
-                    <span>Current Point Conversion Rate:</span>
-                    <span style="background:#f6f7f7; border-radius:5px; padding:2px 10px; margin-left:6px; font-family:monospace; color:#1a1a1a;">
-                        1 point = <?php echo esc_html($conversion_rate); ?> <?php echo esc_html(get_woocommerce_currency_symbol()); ?>
-                    </span>
-                </div>
             </div>
             <div class="wc-points-card">
                 <h2>All Users & Current Points</h2>
-                <table class="wc-points-table">
-                    <thead>
-                        <tr>
-                            <th>User</th>
-                            <th>Points</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach($users as $user): ?>
+                <div class="wc-points-table-container">
+                    <table class="wc-points-table">
+                        <thead>
                             <tr>
-                                <td><?php echo esc_html($user->user_login); ?></td>
-                                <td><?php echo intval(WC_Points_Manager::get_points($user->ID)); ?></td>
+                                <th>User</th>
+                                <th>Points</th>
                             </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody>
+                            <?php foreach($users as $user): ?>
+                                <tr>
+                                    <td><?php echo esc_html($user->user_login); ?></td>
+                                    <td><?php echo intval(WC_Points_Manager::get_points($user->ID)); ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
         <?php
