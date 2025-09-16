@@ -48,7 +48,10 @@ class WC_Points_Gateway extends WC_Payment_Gateway {
         $points_needed = ceil($total / $conversion);
         if (!WC_Points_Manager::has_enough_points($user_id, $points_needed)) {
             wc_add_notice('Not enough points.', 'error');
-            return;
+            return [
+                'result' => 'failure',
+                'redirect' => wc_get_checkout_url(),
+            ];
         }
         WC_Points_Manager::deduct_points($user_id, $points_needed, 'Order #' . $order_id);
         $order->payment_complete();
