@@ -5,6 +5,17 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class WC_Points_Admin {
     public function __construct() {
         add_action('admin_menu', [$this, 'add_menu']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_styles']);
+    }
+    public function enqueue_admin_styles($hook) {
+        // Only load on our plugin page
+        if ($hook !== 'toplevel_page_wc_points') return;
+        wp_enqueue_style(
+            'wc-points-admin-style',
+            plugins_url('../assets/css/admin-style.css', __FILE__),
+            [],
+            filemtime(plugin_dir_path(__FILE__) . '../assets/css/admin-style.css')
+        );
     }
     public function add_menu() {
         add_menu_page('WC Points', 'WC Points', 'manage_options', 'wc_points', [$this, 'admin_page']);
@@ -18,52 +29,8 @@ class WC_Points_Admin {
         }
         $users = get_users(['fields' => ['ID', 'user_login']]);
         ?>
-        <style>
-        .wc-points-card {
-            background: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            padding: 32px 24px 24px 24px;
-            margin-bottom: 32px;
-            max-width: 600px;
-        }
-        .wc-points-card h2 {
-            margin-top: 0;
-            font-size: 1.3em;
-            color: #2271b1;
-        }
-        .wc-points-form-row {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-            margin-bottom: 16px;
-        }
-        .wc-points-table {
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-            background: #fff;
-            width: 100%;
-            max-width: 600px;
-        }
-        .wc-points-table th, .wc-points-table td {
-            padding: 12px 16px;
-            text-align: left;
-        }
-        .wc-points-table th {
-            background: #f6f7f7;
-            color: #333;
-            font-weight: 600;
-        }
-        .wc-points-table tr:nth-child(even) {
-            background: #f9f9f9;
-        }
-        .wc-points-table tr:hover {
-            background: #f1f8ff;
-        }
-        </style>
-        <div class="wrap">
-            <h1 style="margin-bottom:32px;">WC Points Admin</h1>
+        <div class="wrap wc-points-center">
+            <div class="wc-points-title">WC Points Admin</div>
             <div class="wc-points-card">
                 <form method="post">
                     <h2>Add Points to User</h2>
@@ -73,7 +40,7 @@ class WC_Points_Admin {
                                 <option value="<?php echo $user->ID; ?>"><?php echo $user->user_login; ?></option>
                             <?php endforeach; ?>
                         </select>
-                        <input type="number" name="points" value="1" min="1" style="width:100px;" />
+                        <input type="number" name="points" value="1" min="1" />
                         <button type="submit" name="add_points" class="button button-primary">Add Points</button>
                     </div>
                 </form>
