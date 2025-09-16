@@ -52,7 +52,7 @@ class WC_Points_Gateway extends WC_Payment_Gateway {
         }
         WC_Points_Manager::deduct_points($user_id, $points_needed, 'Order #' . $order_id);
         $order->payment_complete();
-        $order->add_order_note('Paid with points.');
+        $order->add_order_note("Paid with {$points_needed} points.");
         return [
             'result' => 'success',
             'redirect' => $this->get_return_url($order)
